@@ -1,1050 +1,1173 @@
 
-:root {
-    --accent: #7562ed;
-    --text: #202335;
-    --muted: #81869a;
-    --window: #ffffff;
-    --surface: #f3f4f9;
-    --border: #e4e6ef;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    overflow: hidden;
-}
-
-button, input, select, textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-#desktop {
-    height: 100vh;
-    width: 100vw;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #102d65, #416fd0 55%, #8d68d8);
-    background-size: cover;
-    color: var(--text);
-}
-
-#desktop.wallpaper-blue {
-    background: linear-gradient(135deg, #102d65, #416fd0 55%, #8d68d8);
-}
-
-#desktop.wallpaper-purple {
-    background: linear-gradient(135deg, #32145f, #7548c8 55%, #d17ac6);
-}
-
-#desktop.wallpaper-sunset {
-    background: linear-gradient(135deg, #32134f, #c44e70 55%, #f5a45e);
-}
-
-#desktop.wallpaper-dark {
-    background: radial-gradient(ellipse at 30% 20%, #293b67, #111321 65%, #070911);
-}
-
-#desktop.wallpaper-green {
-    background: linear-gradient(135deg, #064e47, #168d80 55%, #8acb87);
-}
-
-/* DESKTOP ICONS */
-
-.desktop-icons {
-    position: absolute;
-    top: 16px;
-    left: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.desktop-icon {
-    width: 82px;
-    min-height: 78px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    background: transparent;
-    color: white;
-    text-shadow: 0 1px 4px #0008;
-}
-
-.desktop-icon:hover,
-.desktop-icon:focus {
-    background: #ffffff25;
-    border-color: #ffffff55;
-    outline: none;
-}
-
-.desktop-icon span {
-    font-size: 32px;
-}
-
-.desktop-icon small {
-    font-size: 11px;
-    text-align: center;
-}
-
-/* WINDOWS */
-
-.window {
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: min(620px, calc(100vw - 30px));
-    height: min(460px, calc(100vh - 100px));
-    background: var(--window);
-    border: 1px solid #ffffff80;
-    border-radius: 11px;
-    box-shadow: 0 18px 60px #0005;
-    overflow: hidden;
-    z-index: 10;
-}
-
-.window.active {
-    display: flex;
-    flex-direction: column;
-}
-
-.window.maximized {
-    top: 8px;
-    left: 8px;
-    width: calc(100vw - 16px);
-    height: calc(100vh - 56px);
-    transform: none;
-}
-
-.window-titlebar {
-    height: 43px;
-    flex-shrink: 0;
-    padding-left: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #f7f7fb;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-    font-weight: 600;
-    user-select: none;
-    cursor: grab;
-}
-
-.window-titlebar:active {
-    cursor: grabbing;
-}
-
-.window-controls {
-    display: flex;
-    height: 100%;
-}
-
-.window-controls button {
-    width: 43px;
-    border: none;
-    background: transparent;
-    font-size: 17px;
-    color: #333;
-}
-
-.window-controls button:hover {
-    background: #e6e7ed;
-}
-
-.window-controls button:last-child:hover {
-    background: #e54d58;
-    color: white;
-}
-
-.window-content {
-    padding: 23px;
-    overflow: auto;
-    flex: 1;
-    background: var(--window);
-}
-
-.window-content h2 {
-    font-size: 22px;
-    margin-bottom: 9px;
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* COMPUTER */
-
-.drive-card {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 16px;
-    margin-top: 13px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
-}
-
-.drive-card > span {
-    font-size: 28px;
-}
-
-.drive-card div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.drive-card strong {
-    font-size: 12px;
-}
-
-.drive-card small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.system-info {
-    margin-top: 25px;
-    padding: 17px;
-    border-radius: 9px;
-    background: var(--surface);
-}
-
-.system-info h3 {
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.system-info p {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* NOTEPAD */
-
-.notepad-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
-
-.notepad-menu {
-    height: 38px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-bottom: 1px solid var(--border);
-}
-
-.notepad-menu button {
-    padding: 5px 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    font-size: 10px;
-}
-
-.notepad-menu button:hover {
-    background: #e8e5ff;
-}
-
-#notepadStatus {
-    margin-left: auto;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-#notepadText {
-    flex: 1;
-    width: 100%;
-    padding: 17px;
-    resize: none;
-    outline: none;
-    border: none;
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--window);
-}
-
-/* CALCULATOR */
-
-.calculator-content {
-    width: min(100%, 340px);
-    margin: auto;
-    padding: 18px;
-}
-
-#calculatorDisplay {
-    width: 100%;
-    height: 66px;
-    padding: 12px;
-    margin-bottom: 13px;
-    text-align: right;
-    font-size: 27px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-}
-
-.calculator-buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 7px;
-}
-
-.calculator-buttons button {
-    min-height: 48px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 15px;
-}
-
-.calculator-buttons button:hover {
-    background: #e4e0ff;
-}
-
-.calculator-buttons .equals {
-    grid-row: span 2;
-    background: var(--accent);
-    color: white;
-}
-
-.calculator-buttons .zero {
-    grid-column: span 2;
-}
-
-/* SETTINGS */
-
-.settings-content {
-    background: var(--window);
-}
-
-.settings-section {
-    margin-top: 20px;
-    padding: 17px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-}
-
-.settings-section h3 {
-    margin-bottom: 10px;
-    font-size: 14px;
-}
-
-.settings-section label:not(.setting-toggle) {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 7px;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.settings-section select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: white;
-    color: #222;
-    font-size: 11px;
-}
-
-.time-preview {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-top: 17px;
-    padding: 15px;
-    border-radius: 9px;
-    background: #20243a;
-    color: white;
-}
-
-.time-preview span {
-    color: #c5c6d6;
-    font-size: 10px;
-}
-
-.time-preview strong {
-    color: #b7aaff;
-    font-size: 28px;
-    font-variant-numeric: tabular-nums;
-}
-
-.time-preview small {
-    color: #c5c6d6;
-    font-size: 10px;
-}
-
-.setting-toggle {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 17px;
-    font-size: 11px;
-}
-
-/* CALENDAR */
-
-.calendar-content {
-    text-align: center;
-}
-
-.calendar-content h2 {
-    margin-bottom: 20px;
-}
-
-.calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-}
-
-.calendar-grid > div {
-    min-height: 38px;
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.calendar-grid .day-name {
-    color: var(--muted);
-    font-weight: 700;
-}
-
-.calendar-grid .today {
-    background: var(--accent);
-    color: white;
-    font-weight: 700;
-}
-
-/* START MENU */
-
-#startMenu {
-    display: none;
-    position: absolute;
-    z-index: 1000;
-    left: 10px;
-    bottom: 62px;
-    width: min(340px, calc(100vw - 20px));
-    padding: 18px;
-    border: 1px solid #ffffff70;
-    border-radius: 13px;
-    background: #f7f7fc;
-    box-shadow: 0 12px 40px #0005;
-}
-
-#startMenu.open {
-    display: block;
-}
-
-.start-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--border);
-}
-
-.user-avatar {
-    width: 39px;
-    height: 39px;
-    display: grid;
-    place-items: center;
-    background: var(--accent);
-    color: white;
-    border-radius: 50%;
-    font-size: 19px;
-    font-weight: 800;
-}
-
-.start-header div:last-child {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-
-.start-header strong {
-    font-size: 12px;
-}
-
-.start-header small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
-#startSearch {
-    width: 100%;
-    padding: 11px;
-    margin: 15px 0;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    outline-color: var(--accent);
-}
-
-#startMenu h4 {
-    margin: 5px 0 10px;
-    font-size: 11px;
-}
-
-.start-apps {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-}
-
-.start-apps button {
-    padding: 12px 7px;
-    text-align: left;
-    background: transparent;
-    border: none;
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.start-apps button:hover {
-    background: #e9e7f7;
-}
-
-.start-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    font-size: 10px;
-    color: var(--muted);
-}
-
-#startPower {
-    width: 35px;
-    height: 35px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    font-size: 17px;
-}
-
-#startPower:hover {
-    background: #e9e7f7;
-}
-
-/* TASKBAR */
-
-#taskbar {
-    position: absolute;
-    z-index: 900;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 9px;
-    background: #101523eF;
-    border-top: 1px solid #ffffff22;
-    color: white;
-    backdrop-filter: blur(18px);
-}
-
-#startButton {
-    width: 39px;
-    height: 38px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: #a99cff;
-    font-size: 27px;
-}
-
-#startButton:hover {
-    background: #ffffff20;
-}
-
-#taskbarApps {
-    display: flex;
-    gap: 5px;
-    flex: 1;
-    overflow: auto;
-}
-
-.taskbar-app {
-    min-width: 40px;
-    max-width: 150px;
-    height: 35px;
-    padding: 0 11px;
-    border: none;
-    border-bottom: 2px solid transparent;
-    border-radius: 5px;
-    background: #ffffff12;
-    color: white;
-    font-size: 11px;
-}
-
-.taskbar-app:hover,
-.taskbar-app.selected {
-    background: #ffffff25;
-    border-bottom-color: #a99cff;
-}
-
-.taskbar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.taskbar-region {
-    color: #c5c6d6;
-    font-size: 10px;
-}
-
-#taskbarClock {
-    min-width: 73px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 4px 7px;
-    background: transparent;
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-
-#taskbarClock:hover {
-    background: #ffffff20;
-}
-
-#taskbarTime {
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-}
-
-#taskbarDate {
-    font-size: 9px;
-    color: #c5c6d6;
-}
-
-/* POWER SCREEN */
-
-#powerScreen {
-    display: none;
-    position: absolute;
-    z-index: 2000;
-    inset: 0;
-    background: #101523;
-    color: white;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-#powerScreen.visible {
-    display: flex;
-}
-
-.power-logo {
-    width: 70px;
-    height: 70px;
-    display: grid;
-    place-items: center;
-    margin: 0 auto 20px;
-    background: var(--accent);
-    border-radius: 18px;
-    font-size: 35px;
-    font-weight: 900;
-}
-
-.power-content h1 {
-    font-size: 27px;
-}
-
-.power-content p {
-    margin-top: 9px;
-    color: #aeb3c5;
-    font-size: 12px;
-}
-
-#powerOnButton {
-    margin-top: 25px;
-    padding: 13px 22px;
-    border: none;
-    border-radius: 8px;
-    background: var(--accent);
-    color: white;
-    font-weight: 700;
-}
-
-/* DARK WINDOW THEME */
-
-#desktop.dark-windows {
-    --window: #202437;
-    --surface: #292e43;
-    --text: #f1f2fa;
-    --muted: #a9aec2;
-    --border: #3a4059;
-}
-
-#desktop.dark-windows .window-titlebar {
-    background: #292e43;
-    color: white;
-}
-
-#desktop.dark-windows .window-controls button {
-    color: white;
-}
-
-#desktop.dark-windows .window-controls button:hover {
-    background: #414760;
-}
-
-#desktop.dark-windows .window-controls button:last-child:hover {
-    background: #e54d58;
-}
-
-#desktop.dark-windows .settings-section,
-#desktop.dark-windows .drive-card,
-#desktop.dark-windows .system-info {
-    background: var(--surface);
-}
-
-#desktop.dark-windows .settings-section select {
-    background: #292e43;
-    color: white;
-}
-
-#desktop.dark-windows #notepadText {
-    color: white;
-}
-
 /* =========================================
-   VIRTUALBYTE BROWSER 1.1
+   VIRTUALBYTE OS 1.1
+   Complete desktop + browser functionality
 ========================================= */
 
-.browser-window {
-    width: min(1050px, calc(100vw - 30px));
-    height: min(700px, calc(100vh - 85px));
-}
+document.addEventListener("DOMContentLoaded", () => {
+    const desktop = document.getElementById("desktop");
 
-.browser-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    background: var(--window);
-}
+    if (!desktop) return;
 
-.browser-tabs {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 39px;
-    padding: 5px 8px 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-}
+    const $ = id => document.getElementById(id);
 
-.browser-tabs-list {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-}
+    /* =====================================
+       1. COUNTRY AND TIMEZONE DATABASE
+    ===================================== */
 
-.browser-tab {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 100px;
-    max-width: 190px;
-    height: 32px;
-    padding: 0 9px;
-    border: 1px solid transparent;
-    border-radius: 7px 7px 0 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 11px;
-}
+    const countryTimezones = {
+        NL: [["Europe/Amsterdam", "Amsterdam"]],
+        TR: [["Europe/Istanbul", "Istanbul"]],
+        GB: [["Europe/London", "London"]],
+        DE: [["Europe/Berlin", "Berlin"]],
+        FR: [["Europe/Paris", "Paris"]],
+        US: [
+            ["America/New_York", "Eastern Time"],
+            ["America/Chicago", "Central Time"],
+            ["America/Denver", "Mountain Time"],
+            ["America/Los_Angeles", "Pacific Time"],
+            ["America/Anchorage", "Alaska"],
+            ["Pacific/Honolulu", "Hawaii"],
+            ["America/Phoenix", "Arizona"]
+        ],
+        CA: [
+            ["America/St_Johns", "Newfoundland"],
+            ["America/Halifax", "Atlantic"],
+            ["America/Toronto", "Eastern"],
+            ["America/Winnipeg", "Central"],
+            ["America/Edmonton", "Mountain"],
+            ["America/Vancouver", "Pacific"]
+        ],
+        BR: [
+            ["America/Sao_Paulo", "Brasilia"],
+            ["America/Manaus", "Manaus"],
+            ["America/Rio_Branco", "Acre"]
+        ],
+        AU: [
+            ["Australia/Sydney", "Sydney"],
+            ["Australia/Melbourne", "Melbourne"],
+            ["Australia/Brisbane", "Brisbane"],
+            ["Australia/Adelaide", "Adelaide"],
+            ["Australia/Perth", "Perth"],
+            ["Australia/Darwin", "Darwin"]
+        ],
+        JP: [["Asia/Tokyo", "Tokyo"]],
+        CN: [["Asia/Shanghai", "China Standard Time"]],
+        IN: [["Asia/Kolkata", "India Standard Time"]],
+        RU: [
+            ["Europe/Moscow", "Moscow"],
+            ["Asia/Yekaterinburg", "Yekaterinburg"],
+            ["Asia/Novosibirsk", "Novosibirsk"],
+            ["Asia/Vladivostok", "Vladivostok"],
+            ["Asia/Kamchatka", "Kamchatka"]
+        ],
+        ZA: [["Africa/Johannesburg", "Johannesburg"]],
+        AE: [["Asia/Dubai", "Dubai"]],
+        SA: [["Asia/Riyadh", "Riyadh"]],
+        SG: [["Asia/Singapore", "Singapore"]],
+        NZ: [
+            ["Pacific/Auckland", "Auckland"],
+            ["Pacific/Chatham", "Chatham Islands"]
+        ],
+        MX: [
+            ["America/Mexico_City", "Mexico City"],
+            ["America/Cancun", "Cancun"],
+            ["America/Tijuana", "Tijuana"],
+            ["America/Hermosillo", "Hermosillo"]
+        ]
+    };
 
-.browser-tab.active {
-    background: var(--window);
-    border-color: var(--border);
-    border-bottom-color: var(--window);
-}
+    const countrySelect = $("countrySelect");
+    const timezoneSelect = $("timezoneSelect");
 
-.browser-tab-title {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-align: left;
-}
+    let vmCountry = "NL";
+    let vmTimezone = "Europe/Amsterdam";
 
-.browser-tab-close {
-    width: 19px;
-    height: 19px;
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    color: var(--muted);
-}
+    function populateTimezones(country, preferredTimezone) {
+        if (!timezoneSelect) return;
 
-.browser-tab-close:hover {
-    background: #e54d58;
-    color: white;
-}
+        const zones = countryTimezones[country] || [];
 
-#browserNewTab {
-    width: 29px;
-    height: 29px;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text);
-    font-size: 20px;
-}
+        timezoneSelect.innerHTML = "";
 
-#browserNewTab:hover {
-    background: #ffffff80;
-}
+        zones.forEach(([zone, label]) => {
+            const option = document.createElement("option");
+            option.value = zone;
+            option.textContent = label + " (" + zone + ")";
+            timezoneSelect.appendChild(option);
+        });
 
-.browser-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 9px;
-    border-bottom: 1px solid var(--border);
-    background: var(--window);
-}
+        const exists = zones.some(([zone]) => zone === preferredTimezone);
 
-.browser-toolbar > button {
-    width: 33px;
-    height: 33px;
-    flex-shrink: 0;
-    border: none;
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 17px;
-}
+        timezoneSelect.value = exists
+            ? preferredTimezone
+            : zones[0][0];
 
-.browser-toolbar > button:hover {
-    background: #e4e0ff;
-}
-
-#browserAddressForm {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex: 1;
-    min-width: 0;
-    height: 35px;
-    padding: 0 9px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--surface);
-}
-
-.browser-security {
-    font-size: 11px;
-    flex-shrink: 0;
-}
-
-#browserAddress {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 12px;
-}
-
-#browserAddressForm button {
-    border: none;
-    background: transparent;
-    color: var(--accent);
-    font-size: 17px;
-}
-
-.browser-page-container {
-    position: relative;
-    display: flex;
-    flex: 1;
-    min-height: 0;
-    background: #fff;
-}
-
-.browser-pages {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-}
-
-.browser-frame {
-    display: none;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: white;
-}
-
-.browser-frame.active {
-    display: block;
-}
-
-.browser-info {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    padding: 7px 12px;
-    background: #f5f5f7ee;
-    border-top: 1px solid #ddd;
-    color: #555;
-    font-size: 10px;
-    text-align: center;
-    pointer-events: none;
-}
-
-#desktop.dark-windows .browser-tabs,
-#desktop.dark-windows .browser-toolbar {
-    background: var(--surface);
-}
-
-#desktop.dark-windows .browser-tab {
-    color: var(--text);
-}
-
-#desktop.dark-windows .browser-tab.active {
-    background: var(--window);
-    border-color: var(--border);
-}
-
-#desktop.dark-windows .browser-toolbar > button {
-    background: #343a52;
-    color: white;
-}
-
-#desktop.dark-windows #browserAddressForm {
-    background: #343a52;
-    border-color: var(--border);
-}
-
-#desktop.dark-windows #browserAddress {
-    color: white;
-}
-
-#desktop.dark-windows .browser-info {
-    background: #202437ed;
-    border-color: #3a4059;
-    color: #c5c6d6;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .window {
-        width: calc(100vw - 16px);
-        height: calc(100vh - 85px);
+        vmTimezone = timezoneSelect.value;
     }
 
-    .desktop-icons {
-        gap: 4px;
+    function saveRegion() {
+        try {
+            localStorage.setItem("vbCountry", vmCountry);
+            localStorage.setItem("vbTimezone", vmTimezone);
+        } catch (error) {
+            console.warn("Could not save region settings.");
+        }
     }
 
-    .desktop-icon {
-        min-height: 67px;
-        width: 70px;
+    function loadRegion() {
+        try {
+            const savedCountry = localStorage.getItem("vbCountry");
+            const savedTimezone = localStorage.getItem("vbTimezone");
+
+            if (savedCountry && countryTimezones[savedCountry]) {
+                vmCountry = savedCountry;
+            }
+
+            populateTimezones(vmCountry, savedTimezone);
+
+            if (countrySelect) {
+                countrySelect.value = vmCountry;
+            }
+        } catch (error) {
+            vmCountry = "NL";
+            populateTimezones(vmCountry);
+        }
     }
 
-    .desktop-icon span {
-        font-size: 27px;
+    if (countrySelect) {
+        countrySelect.addEventListener("change", () => {
+            vmCountry = countrySelect.value;
+            populateTimezones(vmCountry);
+            saveRegion();
+            updateClock();
+            renderCalendar();
+            updateTaskbarRegion();
+        });
     }
 
-    .desktop-icon small {
-        font-size: 9px;
+    if (timezoneSelect) {
+        timezoneSelect.addEventListener("change", () => {
+            vmTimezone = timezoneSelect.value;
+            saveRegion();
+            updateClock();
+            renderCalendar();
+        });
     }
 
-    .window-content {
-        padding: 16px;
+    function getVMDateParts() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: vmTimezone,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).formatToParts(new Date());
+
+        const result = {};
+
+        parts.forEach(part => {
+            result[part.type] = part.value;
+        });
+
+        return {
+            year: Number(result.year),
+            month: Number(result.month),
+            day: Number(result.day)
+        };
     }
 
-    #taskbar {
-        padding: 0 5px;
-        gap: 3px;
+    /* =====================================
+       2. LIVE VM CLOCK
+    ===================================== */
+
+    function updateClock() {
+        try {
+            const now = new Date();
+
+            const time = new Intl.DateTimeFormat("en-GB", {
+                timeZone: vmTimezone,
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).format(now);
+
+            const shortTime = new Intl.DateTimeFormat("en-GB", {
+                timeZone: vmTimezone,
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(now);
+
+            const date = new Intl.DateTimeFormat("en-GB", {
+                timeZone: vmTimezone,
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }).format(now);
+
+            const shortDate = new Intl.DateTimeFormat("en-GB", {
+                timeZone: vmTimezone,
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }).format(now);
+
+            if ($("taskbarTime")) $("taskbarTime").textContent = shortTime;
+            if ($("taskbarDate")) $("taskbarDate").textContent = shortDate;
+            if ($("settingsClock")) $("settingsClock").textContent = time;
+            if ($("settingsDate")) $("settingsDate").textContent = date;
+
+            updateTaskbarRegion();
+        } catch (error) {
+            if ($("taskbarTime")) $("taskbarTime").textContent = "--:--";
+            if ($("settingsClock")) $("settingsClock").textContent = "Timezone error";
+        }
     }
 
-    .taskbar-region {
-        display: none;
+    function updateTaskbarRegion() {
+        if ($("taskbarRegion")) {
+            $("taskbarRegion").textContent = vmCountry;
+        }
     }
 
-    .browser-window {
-        width: calc(100vw - 16px);
-        height: calc(100vh - 85px);
+    loadRegion();
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* =====================================
+       3. WINDOW MANAGEMENT
+    ===================================== */
+
+    const appNames = {
+        computer: "My Computer",
+        notepad: "Notepad",
+        calculator: "Calculator",
+        settings: "Settings",
+        calendar: "Calendar",
+        browser: "Browser"
+    };
+
+    let highestZIndex = 20;
+
+    function getWindow(app) {
+        return $("window-" + app);
     }
 
-    .browser-toolbar {
-        gap: 3px;
-        padding: 6px;
+    function focusWindow(win) {
+        if (!win) return;
+
+        highestZIndex++;
+        win.style.zIndex = highestZIndex;
+
+        document.querySelectorAll(".taskbar-app").forEach(button => {
+            button.classList.toggle(
+                "selected",
+                button.dataset.app === win.id.replace("window-", "")
+            );
+        });
     }
 
-    .browser-toolbar > button {
-        width: 29px;
-        height: 31px;
-        font-size: 15px;
+    function openApp(app) {
+        const win = getWindow(app);
+
+        if (!win) return;
+
+        win.classList.add("active");
+        win.classList.remove("minimized");
+
+        focusWindow(win);
+        updateTaskbar();
+
+        if ($("startMenu")) {
+            $("startMenu").classList.remove("open");
+        }
+
+        if (app === "calendar") {
+            renderCalendar();
+        }
+
+        if (app === "settings") {
+            updateClock();
+        }
+
+        if (app === "browser") {
+            initializeBrowser();
+        }
     }
 
-    #browserAddressForm {
-        gap: 4px;
-        padding: 0 6px;
+    function closeApp(app) {
+        const win = getWindow(app);
+
+        if (!win) return;
+
+        win.classList.remove("active", "minimized", "maximized");
+        win.style.left = "";
+        win.style.top = "";
+        win.style.width = "";
+        win.style.height = "";
+        win.style.transform = "";
+
+        updateTaskbar();
     }
 
-    #browserAddress {
-        font-size: 10px;
+    function minimizeApp(app) {
+        const win = getWindow(app);
+
+        if (!win) return;
+
+        win.classList.remove("active");
+        win.classList.add("minimized");
+
+        updateTaskbar();
     }
 
-    .browser-tab {
-        min-width: 80px;
-        max-width: 130px;
+    function toggleMaximize(win) {
+        if (!win) return;
+        win.classList.toggle("maximized");
     }
 
-    .browser-info {
-        font-size: 9px;
+    document.querySelectorAll("[data-app]").forEach(button => {
+        button.addEventListener("click", () => {
+            openApp(button.dataset.app);
+        });
+
+        if (button.classList.contains("desktop-icon")) {
+            button.addEventListener("dblclick", () => {
+                openApp(button.dataset.app);
+            });
+
+            button.addEventListener("click", event => {
+                if (event.detail === 1) {
+                    document.querySelectorAll(".desktop-icon").forEach(icon => {
+                        icon.classList.remove("icon-selected");
+                    });
+
+                    button.classList.add("icon-selected");
+                }
+            });
+        }
+    });
+
+    document.querySelectorAll(".window").forEach(win => {
+        const titlebar = win.querySelector(".window-titlebar");
+
+        if (titlebar) {
+            titlebar.addEventListener("mousedown", event => {
+                if (event.target.closest(".window-controls")) return;
+                if (win.classList.contains("maximized")) return;
+
+                focusWindow(win);
+
+                const rect = win.getBoundingClientRect();
+                const offsetX = event.clientX - rect.left;
+                const offsetY = event.clientY - rect.top;
+
+                win.style.transform = "none";
+                win.style.left = rect.left + "px";
+                win.style.top = rect.top + "px";
+
+                function moveWindow(moveEvent) {
+                    const maxX = window.innerWidth - 80;
+                    const maxY = window.innerHeight - 80;
+
+                    const x = Math.max(
+                        0,
+                        Math.min(moveEvent.clientX - offsetX, maxX)
+                    );
+
+                    const y = Math.max(
+                        0,
+                        Math.min(moveEvent.clientY - offsetY, maxY)
+                    );
+
+                    win.style.left = x + "px";
+                    win.style.top = y + "px";
+                }
+
+                function stopMoving() {
+                    document.removeEventListener("mousemove", moveWindow);
+                    document.removeEventListener("mouseup", stopMoving);
+                }
+
+                document.addEventListener("mousemove", moveWindow);
+                document.addEventListener("mouseup", stopMoving);
+            });
+        }
+
+        win.addEventListener("mousedown", () => focusWindow(win));
+    });
+
+    document.querySelectorAll(".window-controls button").forEach(button => {
+        button.addEventListener("click", () => {
+            const win = button.closest(".window");
+            const app = win.id.replace("window-", "");
+            const action = button.dataset.action;
+
+            if (action === "close") closeApp(app);
+            if (action === "minimize") minimizeApp(app);
+            if (action === "maximize") toggleMaximize(win);
+        });
+    });
+
+    /* =====================================
+       4. TASKBAR AND START MENU
+    ===================================== */
+
+    function updateTaskbar() {
+        const container = $("taskbarApps");
+        if (!container) return;
+
+        container.innerHTML = "";
+
+        Object.keys(appNames).forEach(app => {
+            const win = getWindow(app);
+
+            if (!win || (
+                !win.classList.contains("active") &&
+                !win.classList.contains("minimized")
+            )) {
+                return;
+            }
+
+            const button = document.createElement("button");
+            button.className = "taskbar-app";
+            button.textContent = appNames[app];
+            button.dataset.app = app;
+
+            if (win.classList.contains("active")) {
+                button.classList.add("selected");
+            }
+
+            button.addEventListener("click", () => {
+                if (win.classList.contains("active")) {
+                    minimizeApp(app);
+                } else {
+                    openApp(app);
+                }
+            });
+
+            container.appendChild(button);
+        });
     }
-}
+
+    if ($("startButton")) {
+        $("startButton").addEventListener("click", () => {
+            $("startMenu").classList.toggle("open");
+        });
+    }
+
+    document.addEventListener("mousedown", event => {
+        if (
+            $("startMenu") &&
+            $("startButton") &&
+            !$("startMenu").contains(event.target) &&
+            !$("startButton").contains(event.target)
+        ) {
+            $("startMenu").classList.remove("open");
+        }
+    });
+
+    if ($("startSearch")) {
+        $("startSearch").addEventListener("input", () => {
+            const query = $("startSearch").value.toLowerCase();
+
+            document.querySelectorAll(".start-apps button").forEach(button => {
+                button.style.display = button.textContent
+                    .toLowerCase()
+                    .includes(query) ? "" : "none";
+            });
+        });
+    }
+
+    if ($("taskbarClock")) {
+        $("taskbarClock").addEventListener("click", () => {
+            openApp("calendar");
+        });
+    }
+
+    /* =====================================
+       5. NOTEPAD
+    ===================================== */
+
+    const notepad = $("notepadText");
+    const notepadStatus = $("notepadStatus");
+
+    if (notepad) {
+        try {
+            notepad.value = localStorage.getItem("vbNotepad") || "";
+        } catch (error) {
+            notepad.value = "";
+        }
+
+        notepad.addEventListener("input", () => {
+            if (notepadStatus) {
+                notepadStatus.textContent = "Unsaved changes";
+            }
+        });
+
+        if ($("notepadSave")) {
+            $("notepadSave").addEventListener("click", () => {
+                try {
+                    localStorage.setItem("vbNotepad", notepad.value);
+                    if (notepadStatus) notepadStatus.textContent = "Saved";
+                } catch (error) {
+                    if (notepadStatus) notepadStatus.textContent = "Could not save";
+                }
+            });
+        }
+
+        if ($("notepadNew")) {
+            $("notepadNew").addEventListener("click", () => {
+                if (
+                    notepad.value.trim() &&
+                    !confirm("Create a new document? Your current text will be cleared.")
+                ) {
+                    return;
+                }
+
+                notepad.value = "";
+                if (notepadStatus) notepadStatus.textContent = "New document";
+            });
+        }
+    }
+
+    /* =====================================
+       6. CALCULATOR
+    ===================================== */
+
+    const display = $("calculatorDisplay");
+    let calculatorExpression = "";
+
+    function updateCalculator() {
+        if (display) {
+            display.value = calculatorExpression || "0";
+        }
+    }
+
+    function calculateExpression(expression) {
+        const tokens = expression.match(
+            /(?:\d+\.?\d*|\.\d+)|[+\-*/]/g
+        );
+
+        if (!tokens || tokens.join("") !== expression.replace(/\s/g, "")) {
+            throw new Error("Invalid expression");
+        }
+
+        let position = 0;
+
+        function parseNumber() {
+            if (tokens[position] === "-") {
+                position++;
+                return -parseNumber();
+            }
+
+            const token = tokens[position++];
+
+            if (!token || !/^(?:\d+\.?\d*|\.\d+)$/.test(token)) {
+                throw new Error("Expected number");
+            }
+
+            return Number(token);
+        }
+
+        function parseTerm() {
+            let value = parseNumber();
+
+            while (
+                tokens[position] === "*" ||
+                tokens[position] === "/"
+            ) {
+                const operator = tokens[position++];
+                const next = parseNumber();
+
+                if (operator === "*") value *= next;
+                if (operator === "/") value /= next;
+            }
+
+            return value;
+        }
+
+        function parseSum() {
+            let value = parseTerm();
+
+            while (
+                tokens[position] === "+" ||
+                tokens[position] === "-"
+            ) {
+                const operator = tokens[position++];
+                const next = parseTerm();
+
+                if (operator === "+") value += next;
+                if (operator === "-") value -= next;
+            }
+
+            return value;
+        }
+
+        const result = parseSum();
+
+        if (position !== tokens.length || !Number.isFinite(result)) {
+            throw new Error("Invalid calculation");
+        }
+
+        return result;
+    }
+
+    document.querySelectorAll("[data-calc]").forEach(button => {
+        button.addEventListener("click", () => {
+            const value = button.dataset.calc;
+
+            if (value === "clear") {
+                calculatorExpression = "";
+                updateCalculator();
+                return;
+            }
+
+            if (value === "delete") {
+                calculatorExpression = calculatorExpression.slice(0, -1);
+                updateCalculator();
+                return;
+            }
+
+            if (value === "equals") {
+                try {
+                    const result = calculateExpression(calculatorExpression);
+                    calculatorExpression = String(
+                        Number(result.toPrecision(12))
+                    );
+                } catch (error) {
+                    calculatorExpression = "";
+                    if (display) display.value = "Error";
+                    return;
+                }
+
+                updateCalculator();
+                return;
+            }
+
+            if (calculatorExpression.length < 40) {
+                calculatorExpression += value;
+            }
+
+            updateCalculator();
+        });
+    });
+
+    /* =====================================
+       7. CALENDAR
+    ===================================== */
+
+    function renderCalendar() {
+        const grid = $("calendarGrid");
+        const title = $("calendarMonth");
+
+        if (!grid || !title) return;
+
+        const today = getVMDateParts();
+        const year = today.year;
+        const month = today.month - 1;
+
+        const firstDay = new Date(Date.UTC(year, month, 1));
+        const firstWeekday = firstDay.getUTCDay();
+
+        const daysInMonth = new Date(
+            Date.UTC(year, month + 1, 0)
+        ).getUTCDate();
+
+        title.textContent = new Intl.DateTimeFormat("en-GB", {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC"
+        }).format(firstDay);
+
+        grid.innerHTML = "";
+
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            .forEach(day => {
+                const cell = document.createElement("div");
+                cell.className = "day-name";
+                cell.textContent = day;
+                grid.appendChild(cell);
+            });
+
+        for (let i = 0; i < firstWeekday; i++) {
+            const empty = document.createElement("div");
+            grid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cell = document.createElement("div");
+            cell.textContent = day;
+
+            if (day === today.day) {
+                cell.className = "today";
+            }
+
+            grid.appendChild(cell);
+        }
+    }
+
+    /* =====================================
+       8. WALLPAPER
+    ===================================== */
+
+    const wallpaperSelect = $("wallpaperSelect");
+
+    function setWallpaper(wallpaper) {
+        const allowed = [
+            "blue", "purple", "sunset", "dark", "green"
+        ];
+
+        if (!allowed.includes(wallpaper)) {
+            wallpaper = "blue";
+        }
+
+        desktop.classList.remove(
+            "wallpaper-blue",
+            "wallpaper-purple",
+            "wallpaper-sunset",
+            "wallpaper-dark",
+            "wallpaper-green"
+        );
+
+        desktop.classList.add("wallpaper-" + wallpaper);
+
+        try {
+            localStorage.setItem("vbWallpaper", wallpaper);
+        } catch (error) {
+            // Preferences can still work for this session.
+        }
+
+        if (wallpaperSelect) {
+            wallpaperSelect.value = wallpaper;
+        }
+    }
+
+    if (wallpaperSelect) {
+        wallpaperSelect.addEventListener("change", () => {
+            setWallpaper(wallpaperSelect.value);
+        });
+    }
+
+    /* =====================================
+       9. DARK WINDOW THEME
+    ===================================== */
+
+    const darkModeToggle = $("darkModeToggle");
+
+    function setDarkMode(enabled) {
+        desktop.classList.toggle("dark-windows", enabled);
+
+        if (darkModeToggle) {
+            darkModeToggle.checked = enabled;
+        }
+
+        try {
+            localStorage.setItem("vbDarkMode", String(enabled));
+        } catch (error) {
+            // Ignore storage errors.
+        }
+    }
+
+    if (darkModeToggle) {
+        darkModeToggle.addEventListener("change", () => {
+            setDarkMode(darkModeToggle.checked);
+        });
+    }
+
+    /* =====================================
+       10. SAVE AND RESTORE SETTINGS
+    ===================================== */
+
+    try {
+        const savedWallpaper = localStorage.getItem("vbWallpaper");
+        const savedDarkMode = localStorage.getItem("vbDarkMode");
+
+        if (savedWallpaper) {
+            setWallpaper(savedWallpaper);
+        }
+
+        if (savedDarkMode !== null) {
+            setDarkMode(savedDarkMode === "true");
+        }
+    } catch (error) {
+        setWallpaper("blue");
+        setDarkMode(false);
+    }
+
+    /* =====================================
+       11. BROWSER 1.1
+    ===================================== */
+
+    const browserAddress = $("browserAddress");
+    const browserPages = $("browserPages");
+    const browserTabsList = $("browserTabsList");
+
+    const GOOGLE_HOME = "https://www.google.com/";
+    const GOOGLE_EMBED = "https://www.google.com/webhp?igu=1";
+
+    let browserInitialized = false;
+    let browserTabs = [];
+    let activeBrowserTab = null;
+    let nextBrowserTabId = 1;
+
+    function createBrowserTab(url = GOOGLE_HOME, frameUrl = GOOGLE_EMBED) {
+        const tab = {
+            id: nextBrowserTabId++,
+            url,
+            frameUrl,
+            title: "Google",
+            history: [],
+            historyIndex: -1,
+            iframe: null,
+            tabElement: null
+        };
+
+        const pages = browserPages || $("window-browser");
+
+        if (pages) {
+            const iframe = document.createElement("iframe");
+            iframe.className = "browser-frame";
+            iframe.title = "VirtualByte Browser";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.loading = "eager";
+
+            tab.iframe = iframe;
+
+            const pageContainer = browserPages || pages;
+            pageContainer.appendChild(iframe);
+        }
+
+        browserTabs.push(tab);
+        addTabButton(tab);
+        switchBrowserTab(tab.id);
+
+        if (url) {
+            navigateBrowser(url, true, frameUrl);
+        }
+
+        return tab;
+    }
+
+    function addTabButton(tab) {
+        if (!browserTabsList) return;
+
+        const button = document.createElement("button");
+        button.className = "browser-tab";
+        button.type = "button";
+
+        const title = document.createElement("span");
+        title.className = "browser-tab-title";
+        title.textContent = tab.title;
+
+        const close = document.createElement("button");
+        close.className = "browser-tab-close";
+        close.type = "button";
+        close.textContent = "×";
+        close.setAttribute("aria-label", "Close tab");
+
+        close.addEventListener("click", event => {
+            event.stopPropagation();
+            closeBrowserTab(tab.id);
+        });
+
+        button.appendChild(title);
+        button.appendChild(close);
+
+        button.addEventListener("click", () => {
+            switchBrowserTab(tab.id);
+        });
+
+        tab.tabElement = button;
+        browserTabsList.appendChild(button);
+    }
+
+    function updateBrowserTabTitle(tab) {
+        if (!tab) return;
+
+        if (tab.tabElement) {
+            const title = tab.tabElement.querySelector(".browser-tab-title");
+            if (title) title.textContent = tab.title;
+        }
+    }
+
+    function getActiveBrowserTab() {
+        return browserTabs.find(tab => tab.id === activeBrowserTab) || null;
+    }
+
+    function switchBrowserTab(id) {
+        const tab = browserTabs.find(item => item.id === id);
+        if (!tab) return;
+
+        activeBrowserTab = id;
+
+        browserTabs.forEach(item => {
+            if (item.tabElement) {
+                item.tabElement.classList.toggle("active", item.id === id);
+            }
+
+            if (item.iframe) {
+                item.iframe.classList.toggle("active", item.id === id);
+            }
+        });
+
+        if (browserAddress) {
+            browserAddress.value = tab.url || "";
+        }
+
+        updateBrowserButtons();
+        updateBrowserSecurity();
+    }
+
+    function closeBrowserTab(id) {
+        const index = browserTabs.findIndex(tab => tab.id === id);
+        if (index === -1) return;
+
+        const tab = browserTabs[index];
+
+        if (tab.iframe) tab.iframe.remove();
+        if (tab.tabElement) tab.tabElement.remove();
+
+        browserTabs.splice(index, 1);
+
+        if (browserTabs.length === 0) {
+            createBrowserTab();
+            return;
+        }
+
+        if (activeBrowserTab === id) {
+            const next = browserTabs[Math.max(0, index - 1)];
+            switchBrowserTab(next.id);
+        }
+    }
+
+    function updateBrowserButtons() {
+        const tab = getActiveBrowserTab();
+
+        const back = $("browserBack");
+        const forward = $("browserForward");
+
+        if (back) {
+            back.disabled = !tab || tab.historyIndex <= 0;
+        }
+
+        if (forward) {
+            forward.disabled = !tab ||
+                tab.historyIndex >= tab.history.length - 1;
+        }
+    }
+
+    function updateBrowserSecurity() {
+        const icon = $("browserSecurity");
+        if (!icon) return;
+
+        const tab = getActiveBrowserTab();
+        icon.textContent = tab && tab.url.startsWith("https://")
+            ? "🔒"
+            : "ⓘ";
+    }
+
+    function resolveBrowserAddress(value) {
+        const input = value.trim();
+
+        if (!input) return null;
+
+        if (/^https?:\/\//i.test(input)) {
+            return input;
+        }
+
+        if (
+            /^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/.*)?$/i.test(input)
+        ) {
+            return "https://" + input;
+        }
+
+        return "https://www.google.com/search?q=" +
+            encodeURIComponent(input) + "&igu=1";
+    }
+
+    function navigateBrowser(url, addHistory = true, frameUrl = url) {
+        const tab = getActiveBrowserTab();
+        if (!tab || !url) return;
+
+        tab.url = url;
+        tab.frameUrl = frameUrl || url;
+        tab.title = url === GOOGLE_HOME ? "Google" : getBrowserTitle(url);
+
+        if (addHistory) {
+            tab.history = tab.history.slice(0, tab.historyIndex + 1);
+            tab.history.push({
+                url: tab.url,
+                frameUrl: tab.frameUrl
+            });
+            tab.historyIndex = tab.history.length - 1;
+        }
+
+        if (tab.iframe) {
+            tab.iframe.src = tab.frameUrl;
+        }
+
+        if (browserAddress) {
+            browserAddress.value = tab.url;
+        }
+
+        updateBrowserTabTitle(tab);
+        updateBrowserButtons();
+        updateBrowserSecurity();
+    }
+
+    function getBrowserTitle(url) {
+        try {
+            return new URL(url).hostname.replace(/^www\./, "") || "New Tab";
+        } catch (error) {
+            return "New Tab";
+        }
+    }
+
+    function submitBrowserAddress() {
+        if (!browserAddress) return;
+
+        const url = resolveBrowserAddress(browserAddress.value);
+        if (!url) return;
+
+        navigateBrowser(url);
+    }
+
+    function browserBack() {
+        const tab = getActiveBrowserTab();
+        if (!tab || tab.historyIndex <= 0) return;
+
+        tab.historyIndex--;
+
+        const entry = tab.history[tab.historyIndex];
+        navigateBrowser(entry.url, false, entry.frameUrl);
+    }
+
+    function browserForward() {
+        const tab = getActiveBrowserTab();
+
+        if (
+            !tab ||
+            tab.historyIndex >= tab.history.length - 1
+        ) return;
+
+        tab.historyIndex++;
+
+        const entry = tab.history[tab.historyIndex];
+        navigateBrowser(entry.url, false, entry.frameUrl);
+    }
+
+    function browserReload() {
+        const tab = getActiveBrowserTab();
+        if (!tab || !tab.iframe) return;
+
+        const current = tab.frameUrl;
+        tab.iframe.src = current;
+    }
+
+    function browserHome() {
+        navigateBrowser(GOOGLE_HOME, true, GOOGLE_EMBED);
+    }
+
+    function browserExternal() {
+        const tab = getActiveBrowserTab();
+        if (!tab) return;
+
+        window.open(tab.url, "_blank", "noopener,noreferrer");
+    }
+
+    function initializeBrowser() {
+        if (browserInitialized) return;
+
+        browserInitialized = true;
+
+        if (browserPages && browserPages.querySelector(".browser-frame")) {
+            browserPages.querySelectorAll(".browser-frame").forEach(frame => {
+                frame.remove();
+            });
+        }
+
+        if (browserTabsList) {
+            browserTabsList.innerHTML = "";
+        }
+
+        createBrowserTab(GOOGLE_HOME, GOOGLE_EMBED);
+    }
+
+    if ($("browserAddressForm")) {
+        $("browserAddressForm").addEventListener("submit", event => {
+            event.preventDefault();
+            submitBrowserAddress();
+        });
+    }
+
+    if (browserAddress) {
+        browserAddress.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                submitBrowserAddress();
+            }
+        });
+    }
+
+    if ($("browserBack")) {
+        $("browserBack").addEventListener("click", browserBack);
+    }
+
+    if ($("browserForward")) {
+        $("browserForward").addEventListener("click", browserForward);
+    }
+
+    if ($("browserReload")) {
+        $("browserReload").addEventListener("click", browserReload);
+    }
+
+    if ($("browserHome")) {
+        $("browserHome").addEventListener("click", browserHome);
+    }
+
+    if ($("browserExternal")) {
+        $("browserExternal").addEventListener("click", browserExternal);
+    }
+
+    if ($("browserNewTab")) {
+        $("browserNewTab").addEventListener("click", () => {
+            createBrowserTab(GOOGLE_HOME, GOOGLE_EMBED);
+        });
+    }
+
+    /* =====================================
+       12. POWER MENU
+    ===================================== */
+
+    if ($("startPower")) {
+        $("startPower").addEventListener("click", () => {
+            if ($("startMenu")) {
+                $("startMenu").classList.remove("open");
+            }
+
+            if ($("powerScreen")) {
+                $("powerScreen").classList.add("visible");
+            }
+        });
+    }
+
+    if ($("powerOnButton")) {
+        $("powerOnButton").addEventListener("click", () => {
+            $("powerScreen").classList.remove("visible");
+            updateClock();
+        });
+    }
+
+    /* =====================================
+       13. INITIALIZATION
+    ===================================== */
+
+    updateTaskbar();
+    updateClock();
+    renderCalendar();
+
+    console.log("VirtualByte OS 1.1 started.");
+});
