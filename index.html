@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7057e8">
+    <meta name="description" content="VirtualByte — build, configure and explore virtual PCs.">
+    <title>VirtualByte — Build Your Dream PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="logo" href="#home">
+        <span class="logo-icon">V</span>
+        Virtual<span>Byte</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#builder">PC Builder</a>
+        <a href="#features">Features</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#virtual-machines">Virtual Machines</a>
+        <a href="#about">About</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">Dark mode</span>
+        </button>
+    </nav>
+
+    <a href="#builder" class="header-button">Build a PC ↗</a>
+</header>
+
+<main>
+    <section class="hero section" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR VIRTUAL HARDWARE LAB</span>
+            <h1>Build your<br>dream <span>PC.</span></h1>
+            <p>
+                Explore hardware, create custom PC configurations
+                and check compatibility — all in one place.
+            </p>
+            <div class="hero-buttons">
+                <a href="#builder" class="primary-button">Start Building →</a>
+                <a href="#features" class="secondary-button">Explore Features</a>
+            </div>
+            <div class="hero-note">
+                <span class="online-dot"></span>
+                Free to use. No account required.
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-glow"></div>
+            <div class="pc-case">
+                <div class="pc-glass">
+                    <div class="pc-fan fan-one"></div>
+                    <div class="pc-fan fan-two"></div>
+                    <div class="pc-fan fan-three"></div>
+                    <div class="pc-gpu"></div>
+                    <div class="pc-board"></div>
+                </div>
+                <div class="pc-case-base"></div>
+            </div>
+            <div class="floating-chip chip-one">⚡ Performance</div>
+            <div class="floating-chip chip-two">▦ Custom Builds</div>
+        </div>
+    </section>
+
+    <section class="stats-strip">
+        <div><strong>7</strong><span>Hardware categories</span></div>
+        <div><strong>100%</strong><span>Free configurator</span></div>
+        <div><strong>∞</strong><span>Build possibilities</span></div>
+    </section>
+
+    <section class="builder-section section" id="builder">
+        <div class="section-heading">
+            <span class="eyebrow">VIRTUALBYTE PC CONFIGURATOR</span>
+            <h2>Build your dream PC.</h2>
+            <p>Choose real hardware, check compatibility and calculate your estimated budget.</p>
+        </div>
+
+        <div class="pc-builder-v2">
+            <div class="builder-toolbar">
+                <div>
+                    <span class="builder-tag">BUILD CONFIGURATOR</span>
+                    <h3>Custom PC Build</h3>
+                </div>
+                <button id="resetBuild" class="reset-button">↻ Reset build</button>
+            </div>
+
+            <div class="component-layout">
+                <div class="component-list">
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">▣</span>
+                            <div><strong>Processor</strong><small>CPU</small></div>
+                        </div>
+                        <select id="part-cpu" aria-label="Choose CPU"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">▤</span>
+                            <div><strong>Motherboard</strong><small>MAINBOARD</small></div>
+                        </div>
+                        <select id="part-motherboard" aria-label="Choose motherboard"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">▥</span>
+                            <div><strong>Memory</strong><small>RAM</small></div>
+                        </div>
+                        <select id="part-ram" aria-label="Choose RAM"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">◈</span>
+                            <div><strong>Graphics Card</strong><small>GPU</small></div>
+                        </div>
+                        <select id="part-gpu" aria-label="Choose graphics card"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">▱</span>
+                            <div><strong>Storage</strong><small>STORAGE</small></div>
+                        </div>
+                        <select id="part-storage" aria-label="Choose storage"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">ϟ</span>
+                            <div><strong>Power Supply</strong><small>PSU</small></div>
+                        </div>
+                        <select id="part-psu" aria-label="Choose power supply"></select>
+                    </div>
+                    <div class="component-slot">
+                        <div class="component-heading">
+                            <span class="component-icon">▣</span>
+                            <div><strong>Computer Case</strong><small>CASE</small></div>
+                        </div>
+                        <select id="part-case" aria-label="Choose case"></select>
+                    </div>
+                </div>
+
+                <aside class="build-summary">
+                    <div class="summary-top">
+                        <span>YOUR BUILD</span>
+                        <span class="summary-dot">● CONFIGURATOR</span>
+                    </div>
+                    <div class="summary-computer">🖥️</div>
+                    <h3>My Virtual PC</h3>
+                    <p class="summary-subtitle">Custom hardware configuration</p>
+                    <div class="summary-total">
+                        <small>ESTIMATED TOTAL</small>
+                        <strong id="buildTotal">₺0</strong>
+                        <span>Estimated Turkish Lira</span>
+                    </div>
+                    <div class="summary-stats">
+                        <div><span>Components</span><strong id="componentCount">0 / 7</strong></div>
+                        <div><span>Recommended PSU</span><strong id="recommendedPsu">--</strong></div>
+                    </div>
+                    <button id="saveBuild" class="save-build-button">Save Build ↓</button>
+                    <button id="loadBuild" class="load-build-button">Load Saved Build</button>
+                    <p class="summary-note">Prices are example estimates, not live store quotes.</p>
+                </aside>
+            </div>
+
+            <div class="compatibility-panel">
+                <div class="compatibility-heading">
+                    <span>⚙️</span>
+                    <div>
+                        <h3>Compatibility Checker</h3>
+                        <p>Checking your selected components.</p>
+                    </div>
+                </div>
+                <div id="compatibilityResults">
+                    <div class="compatibility-message neutral">Select your hardware to begin checking compatibility.</div>
+                </div>
+            </div>
+
+            <div class="build-actions">
+                <button id="clearBuild" class="clear-build-button">Clear all components</button>
+                <button id="copyBuild" class="copy-build-button">Copy Build Summary ↗</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section section" id="features">
+        <div class="section-heading">
+            <span class="eyebrow">WHAT YOU CAN DO</span>
+            <h2>More than a PC builder.</h2>
+            <p>Tools to explore the world of computer hardware.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-icon">🧩</div>
+                <h3>Hardware Configurator</h3>
+                <p>Choose components and create your own virtual computer.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Compatibility Checker</h3>
+                <p>Check CPU sockets, RAM generations and estimated power needs.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Benchmark Simulator</h3>
+                <p>Try a simple simulated performance score for your PC.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="benchmark-section section" id="benchmark">
+        <div class="benchmark-card">
+            <div>
+                <span class="eyebrow">VIRTUAL PERFORMANCE TEST</span>
+                <h2>Test your virtual PC.</h2>
+                <p>Generate a simulated score to explore how configurations compare.</p>
+                <button id="benchmarkButton" class="primary-button">Run Benchmark →</button>
+                <p class="benchmark-disclaimer">Simulation only — this does not measure real hardware.</p>
+            </div>
+            <div class="benchmark-result">
+                <span>SIMULATED SCORE</span>
+                <strong id="benchmarkScore">---</strong>
+                <div class="benchmark-bar"><div id="benchmarkProgress"></div></div>
+                <small id="benchmarkLabel">Waiting for test</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="vm-launcher-section section" id="virtual-machines">
+        <div class="section-heading">
+            <span class="eyebrow">VIRTUALBYTE DESKTOP EXPERIENCE</span>
+            <h2>Virtual Machines.</h2>
+            <p>Explore a VirtualByte desktop right inside your browser. Open apps, change settings and try the experience for free.</p>
+        </div>
+        <article class="vm-launcher-card">
+            <div class="vm-launcher-visual" aria-hidden="true">
+                <div class="vm-screen">
+                    <div class="vm-screen-top"><span></span><span></span><span></span></div>
+                    <div class="vm-screen-content">
+                        <div class="vm-screen-logo">V</div>
+                        <div class="vm-screen-lines"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="vm-screen-taskbar"><span></span><span></span><span></span></div>
+                </div>
+            </div>
+            <div class="vm-launcher-info">
+                <div class="vm-card-heading">
+                    <span class="vm-status"><span class="vm-status-dot"></span> READY TO START</span>
+                    <span class="vm-platform">WEB BROWSER</span>
+                </div>
+                <h3>VirtualByte OS</h3>
+                <p>A browser-based desktop simulator with a Start menu, windows, settings, calculator, calendar and notepad. No installation required.</p>
+                <a class="vm-start-button" href="desktop.html">▶ Start Virtual Machine</a>
+                <small>This is a desktop simulation running in your browser, not a hardware virtual machine.</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="about-section section" id="about">
+        <div class="section-heading">
+            <span class="eyebrow">ABOUT VIRTUALBYTE</span>
+            <h2>Explore. Build. Learn.</h2>
+            <p>VirtualByte is a free hardware playground for anyone curious about computers. Experiment with configurations and learn how PC components work together.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="logo" href="#home">
+        <span class="logo-icon">V</span>
+        Virtual<span>Byte</span>
+    </a>
+    <p>Built for hardware explorers.</p>
+    <span>© <span id="currentYear"></span> VirtualByte</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

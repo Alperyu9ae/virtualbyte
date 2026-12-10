@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>VirtualByte OS</title>
+    <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+
+    <main id="desktop">
+
+        <div class="desktop-icons">
+            <button class="desktop-icon" data-app="computer">
+                <span>🖥️</span>
+                <small>My Computer</small>
+            </button>
+
+            <button class="desktop-icon" data-app="notepad">
+                <span>📝</span>
+                <small>Notepad</small>
+            </button>
+
+            <button class="desktop-icon" data-app="calculator">
+                <span>🧮</span>
+                <small>Calculator</small>
+            </button>
+
+            <button class="desktop-icon" data-app="settings">
+                <span>⚙️</span>
+                <small>Settings</small>
+            </button>
+
+            <button class="desktop-icon" data-app="calendar">
+                <span>📅</span>
+                <small>Calendar</small>
+            </button>
+        </div>
+
+        <!-- COMPUTER WINDOW -->
+        <section class="window" id="window-computer" data-title="My Computer">
+            <header class="window-titlebar">
+                <span>🖥️ My Computer</span>
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+            <div class="window-content computer-content">
+                <h2>My Computer</h2>
+                <p class="muted">Welcome to VirtualByte OS.</p>
+                <div class="drive-card">
+                    <span>💽</span>
+                    <div>
+                        <strong>Local Disk (C:)</strong>
+                        <small>Virtual storage</small>
+                    </div>
+                </div>
+                <div class="drive-card">
+                    <span>🌐</span>
+                    <div>
+                        <strong>Network</strong>
+                        <small>Virtual network location</small>
+                    </div>
+                </div>
+                <div class="system-info">
+                    <h3>System information</h3>
+                    <p>Operating system: VirtualByte OS</p>
+                    <p>Version: 1.0</p>
+                    <p>Environment: Web-based virtual machine</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTEPAD WINDOW -->
+        <section class="window" id="window-notepad" data-title="Notepad">
+            <header class="window-titlebar">
+                <span>📝 Notepad</span>
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+            <div class="notepad-content">
+                <div class="notepad-menu">
+                    <button id="notepadNew">New</button>
+                    <button id="notepadSave">Save</button>
+                    <span id="notepadStatus">Ready</span>
+                </div>
+                <textarea id="notepadText" placeholder="Start typing..."></textarea>
+            </div>
+        </section>
+
+        <!-- CALCULATOR WINDOW -->
+        <section class="window" id="window-calculator" data-title="Calculator">
+            <header class="window-titlebar">
+                <span>🧮 Calculator</span>
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+            <div class="calculator-content">
+                <input id="calculatorDisplay" value="0" readonly>
+                <div class="calculator-buttons">
+                    <button data-calc="clear">C</button>
+                    <button data-calc="delete">⌫</button>
+                    <button data-calc="/">÷</button>
+                    <button data-calc="*">×</button>
+
+                    <button data-calc="7">7</button>
+                    <button data-calc="8">8</button>
+                    <button data-calc="9">9</button>
+                    <button data-calc="-">−</button>
+
+                    <button data-calc="4">4</button>
+                    <button data-calc="5">5</button>
+                    <button data-calc="6">6</button>
+                    <button data-calc="+">+</button>
+
+                    <button data-calc="1">1</button>
+                    <button data-calc="2">2</button>
+                    <button data-calc="3">3</button>
+                    <button data-calc="equals" class="equals">=</button>
+
+                    <button data-calc="0" class="zero">0</button>
+                    <button data-calc=".">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS WINDOW -->
+        <section class="window" id="window-settings" data-title="Settings">
+            <header class="window-titlebar">
+                <span>⚙️ Settings</span>
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+
+            <div class="window-content settings-content">
+                <h2>Settings</h2>
+
+                <div class="settings-section">
+                    <h3>🌍 Region and time</h3>
+                    <p class="muted">Choose the country and timezone used by VirtualByte OS.</p>
+
+                    <label for="countrySelect">Country</label>
+                    <select id="countrySelect">
+                        <option value="NL">Netherlands</option>
+                        <option value="TR">Turkey</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                        <option value="US">United States</option>
+                        <option value="CA">Canada</option>
+                        <option value="BR">Brazil</option>
+                        <option value="AU">Australia</option>
+                        <option value="JP">Japan</option>
+                        <option value="CN">China</option>
+                        <option value="IN">India</option>
+                        <option value="RU">Russia</option>
+                        <option value="ZA">South Africa</option>
+                        <option value="AE">United Arab Emirates</option>
+                        <option value="SA">Saudi Arabia</option>
+                        <option value="SG">Singapore</option>
+                        <option value="NZ">New Zealand</option>
+                        <option value="MX">Mexico</option>
+                    </select>
+
+                    <label for="timezoneSelect">Timezone / Region</label>
+                    <select id="timezoneSelect"></select>
+
+                    <div class="time-preview">
+                        <span>Current VM time</span>
+                        <strong id="settingsClock">--:--:--</strong>
+                        <small id="settingsDate">Loading date...</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>🎨 Personalization</h3>
+                    <label for="wallpaperSelect">Wallpaper</label>
+                    <select id="wallpaperSelect">
+                        <option value="blue">Blue gradient</option>
+                        <option value="purple">Purple gradient</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="dark">Dark space</option>
+                        <option value="green">Green gradient</option>
+                    </select>
+
+                    <label class="setting-toggle">
+                        <input type="checkbox" id="darkModeToggle">
+                        Dark window theme
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h3>ℹ️ About VirtualByte OS</h3>
+                    <p>VirtualByte OS 1.0</p>
+                    <p class="muted">A free browser-based desktop simulation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALENDAR WINDOW -->
+        <section class="window" id="window-calendar" data-title="Calendar">
+            <header class="window-titlebar">
+                <span>📅 Calendar</span>
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+            <div class="window-content calendar-content">
+                <h2 id="calendarMonth">Loading...</h2>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </section>
+
+        <!-- START MENU -->
+        <section id="startMenu">
+            <div class="start-header">
+                <div class="user-avatar">V</div>
+                <div>
+                    <strong>VirtualByte User</strong>
+                    <small>VirtualByte OS</small>
+                </div>
+            </div>
+
+            <input id="startSearch" type="search" placeholder="Search apps...">
+
+            <h4>Applications</h4>
+
+            <div class="start-apps">
+                <button data-app="computer">🖥️ My Computer</button>
+                <button data-app="notepad">📝 Notepad</button>
+                <button data-app="calculator">🧮 Calculator</button>
+                <button data-app="settings">⚙️ Settings</button>
+                <button data-app="calendar">📅 Calendar</button>
+            </div>
+
+            <div class="start-footer">
+                <span>VirtualByte OS</span>
+                <button id="startPower">⏻</button>
+            </div>
+        </section>
+
+        <!-- TASKBAR -->
+        <footer id="taskbar">
+            <button id="startButton" title="Start">⊞</button>
+            <div id="taskbarApps"></div>
+
+            <div class="taskbar-right">
+                <div class="taskbar-region" id="taskbarRegion">NL</div>
+                <button id="taskbarClock" title="Open calendar">
+                    <span id="taskbarTime">--:--</span>
+                    <small id="taskbarDate">--/--/----</small>
+                </button>
+            </div>
+        </footer>
+
+        <div id="powerScreen">
+            <div class="power-content">
+                <div class="power-logo">V</div>
+                <h1>VirtualByte OS</h1>
+                <p>Virtual machine is turned off.</p>
+                <button id="powerOnButton">Start Virtual Machine</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="desktop.js"></script>
+</body>
+</html>
