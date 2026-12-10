@@ -547,9 +547,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function calculateExpression(expression) {
-        const tokens = expression.match(
-            /(?:\d+\.?\d*|\.\d+)|[+\-*/]/g
-        );
+const tokens = expression.match(
+    /(?:\d+\.?\d*|\.\d+)|[+\-*\/]/g
+);
 
         if (!tokens || tokens.join("") !== expression.replace(/\s/g, "")) {
             throw new Error("Invalid expression");
