@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111827">
-    <title>VirtualByte OS</title>
+    <title>VirtualByte OS 1.1</title>
     <link rel="stylesheet" href="desktop.css">
 </head>
 <body>
@@ -16,6 +16,11 @@
             <button class="desktop-icon" data-app="computer">
                 <span>🖥️</span>
                 <small>My Computer</small>
+            </button>
+
+            <button class="desktop-icon" data-app="browser">
+                <span>🌐</span>
+                <small>Browser</small>
             </button>
 
             <button class="desktop-icon" data-app="notepad">
@@ -49,9 +54,11 @@
                     <button data-action="close">×</button>
                 </div>
             </header>
+
             <div class="window-content computer-content">
                 <h2>My Computer</h2>
-                <p class="muted">Welcome to VirtualByte OS.</p>
+                <p class="muted">Welcome to VirtualByte OS 1.1.</p>
+
                 <div class="drive-card">
                     <span>💽</span>
                     <div>
@@ -59,6 +66,7 @@
                         <small>Virtual storage</small>
                     </div>
                 </div>
+
                 <div class="drive-card">
                     <span>🌐</span>
                     <div>
@@ -66,12 +74,70 @@
                         <small>Virtual network location</small>
                     </div>
                 </div>
+
                 <div class="system-info">
                     <h3>System information</h3>
                     <p>Operating system: VirtualByte OS</p>
-                    <p>Version: 1.0</p>
+                    <p>Version: 1.1</p>
                     <p>Environment: Web-based virtual machine</p>
+                    <p>Browser: VirtualByte Browser</p>
                 </div>
+            </div>
+        </section>
+
+        <!-- BROWSER WINDOW -->
+        <section class="window browser-window" id="window-browser" data-title="VirtualByte Browser">
+            <header class="window-titlebar">
+                <span>🌐 VirtualByte Browser</span>
+
+                <div class="window-controls">
+                    <button data-action="minimize">−</button>
+                    <button data-action="maximize">□</button>
+                    <button data-action="close">×</button>
+                </div>
+            </header>
+
+            <div class="browser-content">
+
+                <div class="browser-tabs" id="browserTabs">
+                    <div class="browser-tabs-list" id="browserTabsList"></div>
+
+                    <button id="browserNewTab" title="New tab">+</button>
+                </div>
+
+                <div class="browser-toolbar">
+                    <button id="browserBack" title="Back">←</button>
+                    <button id="browserForward" title="Forward">→</button>
+                    <button id="browserReload" title="Reload">↻</button>
+                    <button id="browserHome" title="Home">⌂</button>
+
+                    <form id="browserAddressForm">
+                        <span class="browser-security">🔒</span>
+                        <input
+                            id="browserAddress"
+                            type="text"
+                            placeholder="Search Google or enter address"
+                            autocomplete="off"
+                            spellcheck="false"
+                        >
+                        <button type="submit" title="Go">➜</button>
+                    </form>
+
+                    <button id="browserExternal" title="Open current page in a new tab">
+                        ↗
+                    </button>
+                </div>
+
+                <div class="browser-page-container" id="browserPageContainer">
+                    <div class="browser-pages" id="browserPages"></div>
+
+                    <div class="browser-info">
+                        <span>ⓘ</span>
+                        Some websites block embedded browsing. If a page doesn't load,
+                        use the ↗ button to open it in a new browser tab.
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -85,12 +151,14 @@
                     <button data-action="close">×</button>
                 </div>
             </header>
+
             <div class="notepad-content">
                 <div class="notepad-menu">
                     <button id="notepadNew">New</button>
                     <button id="notepadSave">Save</button>
                     <span id="notepadStatus">Ready</span>
                 </div>
+
                 <textarea id="notepadText" placeholder="Start typing..."></textarea>
             </div>
         </section>
@@ -99,14 +167,17 @@
         <section class="window" id="window-calculator" data-title="Calculator">
             <header class="window-titlebar">
                 <span>🧮 Calculator</span>
+
                 <div class="window-controls">
                     <button data-action="minimize">−</button>
                     <button data-action="maximize">□</button>
                     <button data-action="close">×</button>
                 </div>
             </header>
+
             <div class="calculator-content">
                 <input id="calculatorDisplay" value="0" readonly>
+
                 <div class="calculator-buttons">
                     <button data-calc="clear">C</button>
                     <button data-calc="delete">⌫</button>
@@ -138,6 +209,7 @@
         <section class="window" id="window-settings" data-title="Settings">
             <header class="window-titlebar">
                 <span>⚙️ Settings</span>
+
                 <div class="window-controls">
                     <button data-action="minimize">−</button>
                     <button data-action="maximize">□</button>
@@ -153,6 +225,7 @@
                     <p class="muted">Choose the country and timezone used by VirtualByte OS.</p>
 
                     <label for="countrySelect">Country</label>
+
                     <select id="countrySelect">
                         <option value="NL">Netherlands</option>
                         <option value="TR">Turkey</option>
@@ -187,7 +260,9 @@
 
                 <div class="settings-section">
                     <h3>🎨 Personalization</h3>
+
                     <label for="wallpaperSelect">Wallpaper</label>
+
                     <select id="wallpaperSelect">
                         <option value="blue">Blue gradient</option>
                         <option value="purple">Purple gradient</option>
@@ -204,7 +279,7 @@
 
                 <div class="settings-section">
                     <h3>ℹ️ About VirtualByte OS</h3>
-                    <p>VirtualByte OS 1.0</p>
+                    <p>VirtualByte OS 1.1</p>
                     <p class="muted">A free browser-based desktop simulation.</p>
                 </div>
             </div>
@@ -214,12 +289,14 @@
         <section class="window" id="window-calendar" data-title="Calendar">
             <header class="window-titlebar">
                 <span>📅 Calendar</span>
+
                 <div class="window-controls">
                     <button data-action="minimize">−</button>
                     <button data-action="maximize">□</button>
                     <button data-action="close">×</button>
                 </div>
             </header>
+
             <div class="window-content calendar-content">
                 <h2 id="calendarMonth">Loading...</h2>
                 <div class="calendar-grid" id="calendarGrid"></div>
@@ -230,9 +307,10 @@
         <section id="startMenu">
             <div class="start-header">
                 <div class="user-avatar">V</div>
+
                 <div>
                     <strong>VirtualByte User</strong>
-                    <small>VirtualByte OS</small>
+                    <small>VirtualByte OS 1.1</small>
                 </div>
             </div>
 
@@ -242,6 +320,7 @@
 
             <div class="start-apps">
                 <button data-app="computer">🖥️ My Computer</button>
+                <button data-app="browser">🌐 Browser</button>
                 <button data-app="notepad">📝 Notepad</button>
                 <button data-app="calculator">🧮 Calculator</button>
                 <button data-app="settings">⚙️ Settings</button>
@@ -249,7 +328,7 @@
             </div>
 
             <div class="start-footer">
-                <span>VirtualByte OS</span>
+                <span>VirtualByte OS 1.1</span>
                 <button id="startPower">⏻</button>
             </div>
         </section>
@@ -257,10 +336,12 @@
         <!-- TASKBAR -->
         <footer id="taskbar">
             <button id="startButton" title="Start">⊞</button>
+
             <div id="taskbarApps"></div>
 
             <div class="taskbar-right">
                 <div class="taskbar-region" id="taskbarRegion">NL</div>
+
                 <button id="taskbarClock" title="Open calendar">
                     <span id="taskbarTime">--:--</span>
                     <small id="taskbarDate">--/--/----</small>
@@ -268,6 +349,7 @@
             </div>
         </footer>
 
+        <!-- POWER SCREEN -->
         <div id="powerScreen">
             <div class="power-content">
                 <div class="power-logo">V</div>
